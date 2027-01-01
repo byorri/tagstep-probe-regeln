@@ -1,0 +1,13 @@
+# The one required check of the ruleset probe: put into the probe repository as .github/workflows/pruefung.yml.
+# It fails when the branch holds a file "rot.txt".
+name: Prüfung
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: test ! -e rot.txt
